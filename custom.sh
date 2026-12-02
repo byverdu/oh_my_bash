@@ -29,8 +29,48 @@ alias code="code-insiders --new-window ."
 alias tree="tree -I node_modules"
 alias cd="z"
 alias fe='fzf --bind "enter:become(code-insiders --new-window - {})"'
+alias ios-sim="open -a 'Device Hub'"
+alias and-sim="android emulator start medium_phone"
 
 # Functions
+
+function and-sim-boot() {
+  android emulator start medium_phone
+  adb wait-for-device
+  until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 1; done
+  adb shell am start -a android.intent.action.VIEW -d "'${1/localhost/10.0.2.2}'" com.android.chrome
+}
+
+function ios-sim-boot() {
+  open -a 'Device Hub' \
+    && xcrun simctl bootstatus 'iPhone 18 Pro' -b >/dev/null \
+    && xcrun simctl openurl booted "$1"
+}
+
+function ios-sim-open() {
+ xcrun simctl openurl booted "$1"
+}
+
+function ios-boot() {
+  #!/bin/sh
+  list='iPhone Duo
+  iPhone 18 Pro
+  iPhone 18 Pro Max
+  iPhone 17e
+  iPhone Air
+  iPhone 17
+  iPad mini (A20 Pro)
+  iPad Pro 13-inch (M5)
+  iPad Pro 11-inch (M5)
+  iPad Air 13-inch (M4)
+  iPad Air 11-inch (M4)
+  iPad (A16)'
+
+  echo "$list" | nl -w2 -s') '
+  printf 'Pick a simulator: '
+  read -r n
+  xcrun simctl boot "$(echo "$list" | awk -v n="$n" 'NR==n')"
+}
 
 function killport() {
   lsof -ti tcp:"$1" | xargs kill || echo "killport() failed"

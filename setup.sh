@@ -80,11 +80,14 @@ brew install mongodb-community@4.4
 brew install gh
 brew install shellcheck
 brew install bat
+brew install fd
 brew install zsh-syntax-highlighting
 brew install zsh-autosuggestions
 brew install fnm # Fast Node Manager
 brew install zoxide # easier than cd as it remembers navigated folders. Nice integration with kiro-cli
 brew install fzf # to search files
+brew install --cask android-commandlinetools
+brew install --cask temurin
 
 # Allow install plugins in vim
 # Remember to move .vimrc file into ~ home directory
@@ -99,33 +102,10 @@ curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
   echo "source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
   echo "source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   echo "export BAT_THEME=\"Catppuccin Mocha\""
-  # shellcheck disable=SC2016
   echo 'eval "$(fnm env --use-on-cd --shell zsh)"'
   echo 'eval "$(zoxide init zsh)"'
+  echo "source <(fzf --zsh)"
 } >> $ZSH_PATH
-
-# printColors green "🤘 NVM setup 🤘"
-
-# echo "# NVM config" >> $ZSH_PATH
-
-# cd ~ || exit 1
-
-# git clone https://github.com/nvm-sh/nvm.git .nvm
-
-# cd ~/.nvm || exit 1
-
-# LATEST_NVM_TAG=$(git describe --abbrev=0 --tags)
-
-# git checkout "$LATEST_NVM_TAG"
-
-# # shellcheck source=/dev/null
-# . ./nvm.sh
-
-# {
-#   echo "export NVM_DIR=\"$HOME/.nvm\""
-#   echo "[ -s $NVM_DIR/nvm.sh ] && \. $NVM_DIR/nvm.sh"
-#   echo "[ -s \"$NVM_DIR/bash_completion\" ] && \. \"$NVM_DIR/bash_completion\""
-# } >> $ZSH_PATH
 
 # install https://atuin.sh/ ctrl + r back search replacement
 curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
